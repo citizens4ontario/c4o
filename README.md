@@ -1,6 +1,6 @@
 # Citizens 4 Ontario
 
-Static site built with Vite + Tailwind CSS v4, hosted on Cloudflare Workers (static assets). The "Action Intake Form" posts to `/api/intake` (`worker/index.js`), which stores rows in the D1 table `intake`.
+Static site built with Vite + Tailwind CSS v4, hosted on Cloudflare Workers (static assets). The "Action Intake Form" posts to `/api/intake` (`worker/index.js`), which checks Cloudflare Turnstile (same keys as below) and stores rows in the D1 table `intake`.
 
 Unlisted petition page `/petitions/d4se` (`petitions/d4se.html`, `src/petition.js`) posts to `/api/petitions/d4se`, which checks Cloudflare Turnstile and stores rows in `d4_petitioners`. The Worker injects the site key into the page at request time. Needs the secrets `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET` (`npx wrangler secret put <NAME>`; also add both to `.dev.vars` for local preview) and optionally `TURNSTILE_HOSTNAMES` (comma list).
 

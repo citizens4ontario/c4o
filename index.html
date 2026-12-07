@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Slab:wght@700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script type="module" src="/src/main.js"></script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-signal selection:text-slate900">
@@ -260,6 +261,9 @@
 
                                 </div>
                             </div>
+
+                            <!-- Bot check; Worker injects the site key -->
+                            <div class="cf-turnstile" data-sitekey=""></div>
 
                             <!-- Submit CTA Button -->
                             <div class="pt-2">

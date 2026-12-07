@@ -3,7 +3,7 @@ export default {
     async fetch(request, env, ctx) {
         const url = new URL(request.url);
         if (url.pathname === '/api/petitions/d4se') return signD4Petition(request, env);
-        if (url.pathname === '/petitions/d4se') {
+        if (url.pathname === '/' || url.pathname === '/petitions/d4se') {
             // Site key lives in a Worker secret, so inject it into the static page at request time.
             return new HTMLRewriter()
                 .on('.cf-turnstile', { element: el => el.setAttribute('data-sitekey', env.TURNSTILE_SITE_KEY ?? '') })
@@ -26,8 +26,11 @@ export default {
             ? body.involvement.map(String).slice(0, 10)
             : [];
 
-        if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length !== 10 || !involvement.length) {
+        if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length !== 10 || !involvement.length || !body.token) {
             return Response.json({ error: 'Missing or invalid fields' }, { status: 400 });
+        }
+        if (!(await verifyTurnstile(String(body.token), request, env))) {
+            return Response.json({ error: 'Verification failed' }, { status: 403 });
         }
 
         await env.DB.prepare('INSERT INTO intake (full_name, email, phone, involvement) VALUES (?, ?, ?, ?)')

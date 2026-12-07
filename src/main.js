@@ -78,17 +78,24 @@ signupForm.addEventListener('submit', async (e) => {
         return;
     }
 
+    const token = new FormData(signupForm).get('cf-turnstile-response');
+    if (!token) {
+        showFormError('Please complete the verification check.');
+        return;
+    }
+
     const submitBtn = signupForm.querySelector('button[type="submit"]');
     submitBtn.disabled = true;
     try {
         const res = await fetch('/api/intake', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ fullName, email, phone, involvement: selectedPathways }),
+            body: JSON.stringify({ fullName, email, phone, involvement: selectedPathways, token }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
     } catch (err) {
         console.error('Submit failed', err);
+        window.turnstile?.reset(); // tokens are single-use
         showFormError('Something went wrong sending your form. Please try again in a moment.');
         return;
     } finally {
@@ -119,6 +126,7 @@ signupForm.addEventListener('submit', async (e) => {
 document.getElementById('resetBtn').addEventListener('click', () => {
     signupForm.reset(); // restores the default-checked option from the HTML
     syncCardStates();
+    window.turnstile?.reset(); // previous token was spent
     confirmationState.classList.add('hidden');
     signupForm.classList.remove('hidden');
     document.getElementById('fullName').focus();
