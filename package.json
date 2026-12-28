@@ -4,7 +4,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "email": "node cli/tools/email/send.js"
   },
   "repository": {
     "type": "git",
@@ -14,6 +15,7 @@
   "private": true,
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "marked": "^18.4.2",
     "tailwindcss": "^4.3.5",
     "vite": "^8.3.6",
     "wrangler": "^4.158.0"
