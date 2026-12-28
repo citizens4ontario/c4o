@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [tailwindcss()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'petitions/d4se.html'],
+      input: ['index.html', 'petitions/d4se.html', 'admin.html'],
     },
   },
 });

@@ -10,7 +10,8 @@
 		"run_worker_first": [
 			"/api/*",
 			"/",
-			"/petitions/d4se"
+			"/petitions/d4se",
+			"/admin"
 		]
 	},
 	"send_email": [{ "name": "EMAIL" }],

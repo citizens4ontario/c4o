@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/logo.png">
+    <title>Admin — Citizens 4 Ontario</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Slab:wght@700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script type="module" src="/src/admin.js"></script>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-signal selection:text-slate900">
+
+    <header class="border-b-2 border-signal/30 bg-slate900/95 backdrop-blur-md sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 focus:outline-none">
+                <img src="/logo.png" alt="Citizens 4 Ontario logo" class="h-10 w-auto">
+                <span class="font-slab font-bold text-dashLight text-2xl tracking-tight">Admin</span>
+            </a>
+            <button id="logoutBtn" type="button" class="hidden font-mono text-xs font-bold uppercase tracking-wider text-signal hover:underline">Log out</button>
+        </div>
+    </header>
+
+    <main class="flex-grow civic-grid-bg flex items-center justify-center px-4 py-10">
+        <!-- Invisible (not hidden) until the session check finishes, so Turnstile can still render. -->
+        <div id="card" class="invisible w-full max-w-md bg-dashLight text-slate900 rounded-2xl border-4 border-slate900 shadow-placard p-6 sm:p-8">
+
+            <div id="errorBanner" class="hidden mb-5 bg-slate900 text-signal border-l-4 border-signal p-3.5 rounded-lg font-mono text-xs"></div>
+
+            <form id="emailForm" class="space-y-5" novalidate>
+                <h1 class="font-slab font-black text-2xl sm:text-3xl tracking-tight">LOG IN</h1>
+                <div>
+                    <label for="email" class="block font-mono text-xs font-bold uppercase tracking-wider mb-1.5">Email Address</label>
+                    <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com"
+                        class="w-full bg-white placeholder-slate-400 text-base px-4 py-3 rounded-lg border-2 border-slate900 focus:outline-none focus:ring-4 focus:ring-signal">
+                </div>
+                <div class="cf-turnstile" data-sitekey=""></div>
+                <button type="submit" class="w-full bg-slate900 hover:bg-slate800 text-signal font-slab font-black text-lg uppercase tracking-wider py-3.5 rounded-xl shadow-placard disabled:opacity-60 disabled:cursor-wait">
+                    Email me a code
+                </button>
+            </form>
+
+            <form id="codeForm" class="hidden space-y-5" novalidate>
+                <h1 class="font-slab font-black text-2xl sm:text-3xl tracking-tight">CHECK YOUR EMAIL</h1>
+                <p class="text-sm text-slate700">If <strong id="sentTo"></strong> has an account, we sent it a 6-digit code. It expires in 15 minutes.</p>
+                <div>
+                    <label for="code" class="block font-mono text-xs font-bold uppercase tracking-wider mb-1.5">Access Code</label>
+                    <input type="text" id="code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" placeholder="123456"
+                        class="w-full bg-white placeholder-slate-400 font-mono text-2xl tracking-[0.4em] px-4 py-3 rounded-lg border-2 border-slate900 focus:outline-none focus:ring-4 focus:ring-signal">
+                </div>
+                <button type="submit" class="w-full bg-slate900 hover:bg-slate800 text-signal font-slab font-black text-lg uppercase tracking-wider py-3.5 rounded-xl shadow-placard disabled:opacity-60 disabled:cursor-wait">
+                    Log in
+                </button>
+                <button id="backBtn" type="button" class="w-full font-mono text-xs font-bold uppercase tracking-wider text-slate700 hover:underline">Use a different email / resend</button>
+            </form>
+
+            <section id="app" class="hidden text-center space-y-3">
+                <p class="font-mono text-xs font-bold uppercase tracking-widest text-slate700">Welcome, <span id="userName"></span></p>
+                <h1 id="appHeading" class="font-slab font-black text-4xl tracking-tight">Coming soon!</h1>
+            </section>
+        </div>
+    </main>
+
+</body>
+</html>
